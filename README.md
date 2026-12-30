@@ -1,26 +1,50 @@
-## Установка
+# EternalOS 1.0
 
-Нужен 64-битный Linux с рабочим столом (X11 или XWayland) и включённой виртуализацией в BIOS.
+Небольшая ОС с графическим рабочим столом. Лицензия: Boost Software License 1.0.
 
-### Из архива
-unzip EternalOS_menu.zip -d EternalOS_menu
-cd EternalOS_menu
+## Требования
+- 64-битный процессор с включённой виртуализацией (Intel VT-x / AMD SVM) в BIOS
+- Linux с рабочим столом (X11 или XWayland)
+- curl для браузера и магазина
+
+## Запуск из архива
+unzip EternalOS_v1.zip -d EternalOS_v1
+cd EternalOS_v1
 chmod +x eternalos
 ./eternalos
-### Из GitHub
+## Запуск из GitHub
 git clone https://github.com/Cocowet/EternalOS.git
 cd EternalOS
 chmod +x eternalos
 ./eternalos
-### Если нет доступа к /dev/kvm
+## Если нет доступа к /dev/kvm
 sudo usermod -aG kvm $USER
-Затем выйдите из системы и войдите снова.
+Выйдите из системы и войдите снова.
 
-### Выбор памяти (от 32 МБ до 32 ГБ, число в МБ)
+## Память
+От 32 МБ до 32 ГБ, по умолчанию 64 МБ:
 ./eternalos --ram 256
-### Установка в загрузчик (по желанию)
-./eternalos --setup
-Сначала сделайте загрузочную флешку с Linux и выключите Secure Boot.
+## Управление
+- ПКМ: меню
+- Alt+F4 или Ctrl+W: закрыть окно
+- Alt+Tab или Alt+: следующее окно
+- Ctrl+D: показать стол
+- F5: выровнять значки
+- F10: меню окна
 
-### Сборка из исходников (нужны gcc и python3)
+## Магазин
+В терминале EternalOS:
+``
+store https://raw.githubusercontent.com/Cocowet/EternalOS/main/store/
+get hello-elf
+
+## Установка в загрузчик (по желанию)
+Сначала сделайте загрузочную флешку с Linux и выключите Secure Boot.
+sh
+./eternalos --setup
+
+## Сборка из исходников
+Нужны gcc и python3:
+sh
 sh build.sh
+`
