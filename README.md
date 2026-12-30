@@ -1,4 +1,4 @@
-# EternalOS 1.0
+# EternalOS 1.1
 
 Небольшая ОС с графическим рабочим столом. Лицензия: Boost Software License 1.0.
 
